@@ -235,6 +235,94 @@ textarea{line-height:1.55;resize:vertical}
 #schoolRoughness{width:100%;margin:2px 0 6px;accent-color:#315f83}
 .variation-demo-row{grid-template-columns:112px minmax(0,1fr)}
 .variation-demo-text{font-family:"Bambu HandWrite Original",cursive!important;font-size:23px;font-weight:500;white-space:nowrap;overflow:hidden}
+
+/* STUDENT WORKSPACE — визуальная система для школьных заданий */
+:root{
+ --school-ink:#26352f;--school-muted:#68756d;--school-line:#d9e1d8;
+ --school-accent:#496b55;--school-accent-soft:#edf3ed;
+ --school-paper:#fffefa;--school-warm:#f3f0e7;
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,#e8eee7 0,transparent 38rem),
+  linear-gradient(180deg,#f3f2eb 0%,#f7f5ef 100%);
+ color:var(--school-ink);
+}
+header{position:relative;padding:15px 4px 19px;border-bottom:1px solid #dce3da}
+header h1{color:#263b30;letter-spacing:-.04em}
+header .sub{color:#65736a;max-width:740px}
+header:after{content:"РАБОЧЕЕ МЕСТО УЧЕНИКА";display:inline-flex;margin-top:10px;padding:5px 9px;border:1px solid #d5dfd4;border-radius:6px;background:#f8faf5;color:#58705d;font-size:10px;font-weight:800;letter-spacing:.11em}
+.card{
+ background:rgba(255,255,252,.96);border-color:#dfe4da;
+ box-shadow:0 5px 18px #344b3710;border-radius:16px;
+}
+.card h2{
+ display:flex;align-items:center;gap:10px;padding-bottom:10px;
+ border-bottom:1px solid #e6e9e1;color:#2d4435;
+}
+.card h2:after{content:"";height:3px;width:38px;border-radius:9px;background:#78947b;align-self:flex-end;margin:0 0 -11px -2px}
+label{color:#425448;font-weight:650}
+input,textarea,select{
+ border-color:#d0d9cf;background:#fffefa;color:#29372f;
+ box-shadow:inset 0 1px 2px #26352f08;
+}
+input:hover,textarea:hover,select:hover{border-color:#9caf9e}
+input:focus,textarea:focus,select:focus{
+ outline:2px solid #9db59e!important;outline-offset:1px;border-color:#78977c;
+}
+textarea{
+ background:
+  repeating-linear-gradient(to bottom,transparent 0,transparent 30px,#e8eee7 31px,#e8eee7 32px),
+  #fffefa;
+ line-height:2;font-size:17px;padding:13px 15px;
+}
+.btn{background:linear-gradient(135deg,#496b55,#365b45);box-shadow:0 3px 9px #365b451b}
+.btn.secondary{background:#edf3ed;border-color:#d9e4d8;color:#365b45}
+.btn.ghost{color:#425448;border-color:#dce4da}
+.paper-safety{border-color:#e7d5a9!important;background:#fff9e9!important;color:#675126!important;border-radius:14px!important}
+.paper-safety h2{color:#765b25!important}
+.paper-safety p{line-height:1.55}
+.font-profile,.school-variation-panel,.recommended-settings{
+ background:#f7faf5;border-color:#dce6da;border-radius:14px;
+}
+.font-profile-head>b{color:#304a37}
+.font-profile-tag{background:#e8f0e6;color:#45644a}
+.font-sample-wrap{
+ background:#fffefa;border:1px solid #dce5d8;
+ box-shadow:inset 0 0 0 4px #f7f8f2;
+}
+.font-sample{color:#31583d}
+.font-sample-caption{color:#78877a}
+.school-variation-heading b{color:#365640}
+.school-roughness-control{color:#425b47}
+input[type=range]{accent-color:#557b5d}
+.paper-choice{
+ background:#fffefa;border-color:#dce3d9;color:#34483a;
+}
+.paper-choice[aria-pressed=true]{
+ border-color:#64856a;background:#f0f5ed;
+ box-shadow:0 0 0 3px #78977c20;
+}
+.paper-thumb{background-color:#fffefa}
+.paper-info,.tiny,.status{color:#6b786d}
+.quality-panel,.check,.orientation-guide,.route-status,.route-playback{
+ border-color:#dce5da;border-radius:12px;
+}
+.quality-panel.ok,.good{background:#eef5ed;border-color:#d3e2d0;color:#3c6041}
+.route-btn[aria-pressed=true]{background:#edf4eb;border-color:#6d946f;color:#365b3d}
+.route-progress-track{background:#e5ece3}
+.route-progress span,.generation-progress-track span{background:linear-gradient(90deg,#6e966f,#9bb27e)}
+.mobile-dock{background:#fffefaed;border-color:#dce4da}
+.dock-primary{background:#496b55;border-color:#496b55}
+.dock-secondary{background:#edf3ed;color:#365b45;border-color:#d9e4d8}
+:focus-visible{outline-color:#78977c!important}
+@media(max-width:640px){
+ body{background:#f4f3ec}
+ header:after{font-size:9px}
+ .card{box-shadow:0 3px 13px #344b370c}
+ textarea{font-size:16px;line-height:1.85}
+}
+
 </style>
 </head>
 <body>
