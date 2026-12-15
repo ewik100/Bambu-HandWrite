@@ -336,13 +336,13 @@ Hello, world!</textarea></label>
       <p class="tiny">Caveat поддерживает контекстные формы и OpenType-лигатуры. Приложение включает их в предпросмотре и G-code, если они предусмотрены шрифтом. Отдельные буквы могут оставаться несоединёнными.</p>
     </div>
     <div class="wide school-variation-panel" id="schoolVariationPanel">
-      <div class="school-variation-heading"><b>Естественные формы букв</b></div>
-      <p class="tiny">Собственная гарнитура проекта: заново нарисованные формы букв, позиционные замены calt и альтернативные начертания ss01. Все варианты применяются и в предпросмотре, и в G-code.</p>
+      <div class="school-variation-heading"><b>Вариативность и естественная неровность</b></div>
+      <p class="tiny">Для Bambu HandWrite Original используются альтернативные контуры букв. Для FRB American Cursive включаются контекстные OpenType-формы, а слова получают небольшие повторяемые отличия по высоте и углу — почерк выглядит менее машинным. Одинаковые изменения применяются в предпросмотре и G-code.</p>
       <div id="glyphAlternates" style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px">
         <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="letterVariety" checked>Использовать контекстные формы русских букв</label>
         <input type="checkbox" id="wordBounce" checked hidden aria-hidden="true">
       </div>
-      <label class="school-roughness-control" for="schoolRoughness"><span>Неровность самих штрихов</span><b id="schoolRoughnessValue">28%</b></label>
+      <label class="school-roughness-control" for="schoolRoughness"><span>Неровность и вариативность почерка</span><b id="schoolRoughnessValue">28%</b></label>
       <input type="range" id="schoolRoughness" min="0" max="100" step="1" value="28" aria-label="Неровность самих штрихов">
       <div id="variationDemo" class="variation-demo" aria-live="polite"></div>
       <div id="schoolFontLoader" class="school-font-loader" hidden><p class="tiny">Bambu HandWrite Original — оригинальные контуры проекта, преобразуемые в одну центральную траекторию для письма ручкой.</p></div>
@@ -659,7 +659,7 @@ const FONT_PROFILES={
  pangolin:{title:'Мягкий рукописный — Pangolin',tag:'МЯГКИЙ · РАЗБОРЧИВЫЙ',description:'Округлый рукописный рисунок с дружелюбными формами. Более печатный, чем школьный курсив, зато хорошо читается в небольших записях.',lh:4.7,pitch:8.25,drawFeed:1650,rapidFeed:2000,widthScale:1.00,slantDeg:0,letterSpacing:.02,wordSpacing:.56,routeTolerance:.09,character:'мягкий, округлый',connection:'отдельные формы'},
 
  great:{title:'Каллиграфия — Great Vibes',tag:'ДЕКОРАТИВНЫЙ · МЕДЛЕННЫЙ',description:'Декоративная латиница с более широкими элементами и медленной подачей. Кириллица автоматически заменяется школьным Marck Script.',lh:5.0,pitch:9.1,drawFeed:1100,rapidFeed:1800,widthScale:1.04,slantDeg:0,letterSpacing:.03,wordSpacing:.68,routeTolerance:.08,character:'каллиграфический, плавный',connection:'выраженные связки'},
- frb:{title:'Школьный рукописный — FRB American Cursive',tag:'ПОЗИЦИОННЫЕ ФОРМЫ · КИРИЛЛИЦА',description:'FRB American Cursive использует реальные позиционные формы русских букв через OpenType ccmp: начальные, срединные и конечные соединения. Контуры букв сохраняются без случайного наклона и смещения.',lh:4.8,pitch:8.4,drawFeed:1450,rapidFeed:1900,widthScale:1.00,slantDeg:0,letterSpacing:0,wordSpacing:.54,routeTolerance:.07,character:'разборчивый школьный рукописный',connection:'автоматические контекстные формы и естественные переходы'},
+ frb:{title:'FRB American Cursive — живой школьный почерк',tag:'КИРИЛЛИЦА · КОНТЕКСТНЫЕ ФОРМЫ',description:'Связный американский школьный курсив. Включены контекстные формы букв; добавлена небольшая повторяемая неровность слов, чтобы письмо не выглядело идеально напечатанным.',lh:4.8,pitch:8.4,drawFeed:1450,rapidFeed:1900,widthScale:1.00,slantDeg:0,letterSpacing:0,wordSpacing:.54,routeTolerance:.07,character:'разборчивый, слегка неровный школьный курсив',connection:'автоматические контекстные формы и естественные переходы'},
  school:{title:'Bambu HandWrite Original — школьная пропись',tag:'СОБСТВЕННЫЕ КОНТУРЫ · ВАРИАНТЫ БУКВ',description:'Собственная перерисованная гарнитура проекта. У каждой русской буквы отдельная центральная траектория; добавлены альтернативные начертания и формы в начале, середине и конце слова. Для G-code контуры сводятся к одному штриху.',lh:4.8,pitch:8.4,drawFeed:1450,rapidFeed:1900,widthScale:1.00,slantDeg:0,letterSpacing:-.01,wordSpacing:.54,routeTolerance:.07,character:'естественный школьный курсив',connection:'связки на общей базовой линии, вариативные формы'},
  recommended:{title:'Автоматический подбор',tag:'АВТО · ПО ЯЗЫКУ',description:'Школьный Marck Script для русского и Dancing Script для английского. Нейтральные параметры размеров и траекторий.',lh:4.7,pitch:8.35,drawFeed:1600,rapidFeed:2000,widthScale:1.00,slantDeg:0,letterSpacing:0,wordSpacing:.48,routeTolerance:.12,character:'смешанный, по языку',connection:'связное письмо'}
 };
@@ -729,16 +729,23 @@ function schoolFeatureSettings(index=0,enabled=true){
  return '"calt" 1, "ss01" 1, "liga" 1, "clig" 1';
 }
 function schoolWordLayout(ctx,word,startX,baseline,fontSize,roughness,letterSpacing,seed,kind='school'){
- const metrics=ctx.measureText(word);
- return {text:word,x:startX,y:baseline,metrics,endX:startX+metrics.width+letterSpacing,seed,
-  features:schoolFeatureSettings(0,$('letterVariety')?.checked!==false),fontSize,kind};
+ const metrics=ctx.measureText(word),enabled=$('letterVariety')?.checked!==false;
+ const features=kind==='frb'?(enabled?'"ccmp" 1,"calt" 1,"liga" 1,"clig" 1':'"ccmp" 1,"calt" 0,"liga" 1,"clig" 1'):schoolFeatureSettings(0,enabled);
+ const amount=Math.max(0,Math.min(100,Number(roughness)||0))/100;
+ const variation=kind==='frb'?{dx:(schoolNoise(seed,0,31)-.5)*.12*amount,dy:(schoolNoise(seed,0,32)-.5)*.42*amount,angle:(schoolNoise(seed,0,33)-.5)*1.0*amount}:{dx:0,dy:0,angle:0};
+ return {text:word,x:startX,y:baseline,metrics,endX:startX+metrics.width+letterSpacing,seed,features,fontSize,kind,...variation};
 }
 function drawSchoolWordCanvas(ctx,layout,fontSize){
  ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';
  if('fontKerning' in ctx)ctx.fontKerning='normal';
  if('fontVariantLigatures' in ctx)ctx.fontVariantLigatures='common-ligatures contextual';
  if('fontFeatureSettings' in ctx)ctx.fontFeatureSettings=layout.features||schoolFeatureSettings(0,true);
- ctx.fillText(layout.text,layout.x,layout.y);ctx.restore();
+ if(layout.kind==='frb'){
+  ctx.translate(layout.x+(layout.dx||0),layout.y+(layout.dy||0));
+  ctx.rotate((layout.angle||0)*Math.PI/180);
+  ctx.fillText(layout.text,0,0);
+ }else ctx.fillText(layout.text,layout.x,layout.y);
+ ctx.restore();
 }
 function renderVariationDemo(){
  const host=$('variationDemo');if(!host)return;host.replaceChildren();
@@ -958,8 +965,8 @@ function build(skipFitSuggestion=false,heightOverride=null,justifyScale=1,justif
      if(!part)continue;
      if(/^\s+$/u.test(part)){cursor+=mctx.measureText(part).width+(part.match(/ /g)||[]).length*profile.wordSpacing;continue}
      const layout=schoolWordLayout(mctx,part,cursor,y,fontSize,schoolRoughness(),profile.letterSpacing,'line:'+i+':word:'+wordIndex+':'+part,hand);
-     const gx=layout.x,gy=layout.y,featureStyle=hand==='school'?' style="font-feature-settings:'+esc(schoolFeatureSettings(0,variantsOn))+';font-variant-ligatures:common-ligatures contextual;font-kerning:normal"':'';
-     svg+='<tspan font-family="'+esc(run.font)+',cursive" font-size="'+fontSize.toFixed(4)+'" x="'+gx.toFixed(4)+'" y="'+gy.toFixed(4)+'" lang="ru" xml:lang="ru"'+featureStyle+'>'+esc(layout.text)+'</tspan>';
+     const gx=layout.x,gy=layout.y,featureStyle=(hand==='school'||hand==='frb')?' style="font-feature-settings:'+esc(layout.features)+';font-variant-ligatures:common-ligatures contextual;font-kerning:normal"':'',wordTransform=hand==='frb'?' transform="translate('+((layout.dx||0).toFixed(4))+' '+((layout.dy||0).toFixed(4))+') rotate('+((layout.angle||0).toFixed(4))+' '+gx.toFixed(4)+' '+gy.toFixed(4)+')"':'';
+     svg+='<tspan font-family="'+esc(run.font)+',cursive" font-size="'+fontSize.toFixed(4)+'" x="'+gx.toFixed(4)+'" y="'+gy.toFixed(4)+'" lang="ru" xml:lang="ru"'+featureStyle+wordTransform+'>'+esc(layout.text)+'</tspan>';
      cursor=layout.endX;wordIndex++;
     }
    }
